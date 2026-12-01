@@ -1,0 +1,89 @@
+# ============================================================================
+# Project X — Root Git Ignore Policy (Public Repository Security Hardening)
+# ============================================================================
+
+# 1. Environment files & secrets (keep sanitized .env.example templates only)
+.env
+.env.*
+*.env
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# 2. Backend runtime data, personal configs, caches & sync runtime state
+backend/data/
+data/
+*-config.json
+*-cache.json
+*.local.json
+*.bak
+sync-settings.json
+sync-runtime-state.json
+*runtime-state*.json
+
+# 3. Database backups & SQL dumps (preserve Flyway migrations & setup template)
+*.sql
+!backend/src/main/resources/db/migration/*.sql
+!backend/src/main/resources/db/setup_projectx_db.sql
+!**/db/migration/*.sql
+!**/db/setup_projectx_db.sql
+backups/
+backend/backups/
+*.dump
+*.sql.gz
+
+# 4. Offline recovery files
+*.recovery
+*.recovery.bak
+recovery/
+**/recovery/
+
+# 5. Sensitive screenshots, engineering reports & scratch scripts
+*.png
+*.jpg
+*.jpeg
+FINAL_PROJECT_COMPLETION_REPORT.md
+*COMPLETION_REPORT*.md
+*AUDIT_REPORT*.md
+scratch/
+**/scratch/
+
+# 6. Logs
+logs/
+backend/logs/
+frontend/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 7. Dependencies & build outputs
+node_modules/
+**/node_modules/
+target/
+backend/target/
+dist/
+frontend/dist/
+dist-ssr/
+
+# 8. Private IDE, OS & AI agent configurations
+.vscode/
+.idea/
+*.iws
+*.iml
+*.ipr
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+.gemini/
+.codex/
+.agent/
+.claude/
+.cursor/
+.DS_Store
+Thumbs.db

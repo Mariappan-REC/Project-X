@@ -1,0 +1,68 @@
+# Local user configuration, runtime data, sync state, and imported statistics
+data/
+*-config.json
+*-cache.json
+*.local.json
+*.bak
+sync-settings.json
+sync-runtime-state.json
+*runtime-state*.json
+
+# Environment files
+.env
+.env.*
+*.env
+!.env.example
+
+# Database dumps & backups (preserve Flyway migrations and provisioning template)
+*.sql
+!src/main/resources/db/migration/*.sql
+!src/main/resources/db/setup_projectx_db.sql
+!**/db/migration/*.sql
+!**/db/setup_projectx_db.sql
+backups/
+
+# Recovery & logs
+*.recovery
+*.recovery.bak
+recovery/
+logs/
+*.log
+
+# Build & Maven wrapper jar
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code & Agent configs ###
+.vscode/
+.gemini/
+.codex/
+.agent/
